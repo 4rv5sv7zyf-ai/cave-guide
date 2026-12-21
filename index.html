@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World cave diving guide</title>
+<meta name="description" content="A free world guide to underwater caves for cave divers: a map of hundreds of diving caves, the caves nearest to you, dive status, depth, access, certification and risks for each cave.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="vendor/leaflet/MarkerCluster.css">
+<link rel="stylesheet" href="vendor/leaflet/MarkerCluster.Default.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>World cave diving guide</h1>
+    <p id="tagline">Loading caves…</p>
+  </div>
+  <form class="search" id="searchForm" role="search">
+    <label for="q" class="sr">Search caves</label>
+    <input id="q" type="search" placeholder="Search a cave, country or region" autocomplete="off">
+  </form>
+</header>
+
+<main class="app">
+  <section class="mapwrap" aria-label="Map of diving caves">
+    <div id="map"></div>
+    <div class="locate" id="locateBox">
+      <p><b>See the caves near you.</b> Share your location to show it on the map and list the closest caves. Your location stays in your browser.</p>
+      <div class="row">
+        <button id="locateBtn" class="primary" type="button">Show caves near me</button>
+        <button id="locateNo" class="ghost" type="button">Not now</button>
+      </div>
+      <p class="msg" id="locateMsg" role="status"></p>
+    </div>
+    <div class="nomap" id="noMapNote" hidden></div>
+  </section>
+
+  <aside class="panel" aria-label="Cave list">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tabNear" aria-selected="false" type="button">Near me</button>
+      <button role="tab" id="tabAll" aria-selected="true" type="button">All caves</button>
+    </div>
+
+    <div class="filters">
+      <label>Dive status
+        <select id="fStatus"><option value="">All statuses</option></select>
+      </label>
+      <label>World region
+        <select id="fArea"><option value="">All regions</option></select>
+      </label>
+      <label>Country
+        <select id="fCountry"><option value="">All countries</option></select>
+      </label>
+      <label id="radiusWrap" hidden>Distance
+        <select id="fRadius">
+          <option value="50">Within 50 km</option>
+          <option value="100">Within 100 km</option>
+          <option value="250" selected>Within 250 km</option>
+          <option value="500">Within 500 km</option>
+          <option value="1000">Within 1,000 km</option>
+          <option value="0">Nearest 50, any distance</option>
+        </select>
+      </label>
+    </div>
+
+    <p class="count" id="count" role="status"></p>
+    <ol class="list" id="list"></ol>
+  </aside>
+</main>
+
+<div class="detail" id="detail" hidden role="dialog" aria-modal="false" aria-labelledby="dTitle">
+  <div class="dhead">
+    <div>
+      <h2 id="dTitle"></h2>
+      <p id="dWhere"></p>
+    </div>
+    <button class="close" id="dClose" type="button" aria-label="Close">×</button>
+  </div>
+  <div class="dbody" id="dBody"></div>
+</div>
+
+<footer class="foot">
+  <section>
+    <h2>Read this before you dive</h2>
+    <ul>
+      <li>Cave diving is dangerous. Only dive inside a cave with proper cave diving training and within your limits.</li>
+      <li>Dive status, access rules and figures change. Many entries are not yet checked. Always confirm with a local operator or the land owner before you travel.</li>
+      <li>Solid dots are exact or likely cave points. Dashed white dots only mark the nearby town or area, not the entrance.</li>
+      <li>Map points can be approximate. Many cave entrances are on private land and are not published on purpose.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>What the dive status means</h2>
+    <ul class="legend" id="legend"></ul>
+  </section>
+  <p class="small">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Satellite imagery © Esri. Cave locations from OpenStreetMap contributors (Nominatim). Cave information collected for this guide; see each cave's sources.</p>
+</footer>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="vendor/leaflet/leaflet.markercluster.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

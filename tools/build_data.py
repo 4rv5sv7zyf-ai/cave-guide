@@ -1,0 +1,45 @@
+"""Turn the project's cave rows file into data/caves.json for the website.
+
+Usage: python3 -I tools/build_data.py <rows.json> data/caves.json
+
+Rows are lists in the table's column order (v4 = 24 columns). If a later file
+adds latitude, longitude and location precision as extra columns at the end,
+they are picked up automatically.
+"""
+import json, sys
+
+COLS = ["name", "status", "maps", "country", "region", "area", "type", "rock",
+        "shape", "decor", "formed", "bio", "depth", "length", "temp", "vis",
+        "cert", "season", "access", "features", "risks", "confidence",
+        "shapeBasis", "source"]
+
+def num(v):
+    try:
+        f = float(v)
+        return f if f == f else None
+    except (TypeError, ValueError):
+        return None
+
+def main(src, dst):
+    rows = json.load(open(src, encoding="utf-8"))
+    out = []
+    for i, r in enumerate(rows):
+        c = {k: r[j] for j, k in enumerate(COLS) if j < len(r) and r[j] not in (None, "")}
+        extra = r[len(COLS):]
+        lat, lng = (num(extra[0]), num(extra[1])) if len(extra) >= 2 else (None, None)
+        if lat is not None and lng is not None and -90 <= lat <= 90 and -180 <= lng <= 180:
+            c["lat"], c["lng"] = round(lat, 5), round(lng, 5)
+            if len(extra) >= 3 and extra[2]:
+                c["precision"] = str(extra[2])
+        if "depth" in c:
+            d = num(c["depth"])
+            c["depth"] = d if d is not None else c["depth"]
+        c["id"] = i + 1
+        out.append(c)
+    with open(dst, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+    located = sum(1 for c in out if "lat" in c)
+    print(f"{len(out)} caves, {located} with coordinates -> {dst}")
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])
