@@ -5,7 +5,7 @@ A free, public website for cave divers:
 - A world map with every diving cave in the guide (OpenStreetMap or satellite view).
 - **Caves near me**: the browser asks for the visitor's location, shows it on the map and lists the closest caves with distances.
 - Search by name, and filter by dive status, world region, country and distance.
-- **Cave photos**: each cave's details panel shows free-licence photos from Wikimedia Commons, found in the visitor's browser by the cave's name and exact map point, with author and licence under each photo and a link to more photos on Google Images.
+- **Cave photos**: every cave's details panel shows free-licence photos from Wikimedia Commons and Wikidata (found in the visitor's browser by name and map point, credited), plus a satellite view of the spot. Caves with no free photo show the satellite view, and visitors can send their own photo through a GitHub issue.
 - A details panel for each cave: dive status, depth, certification, access and operators, season, risks, rock type, passage shape, decoration, biodiversity and sources, with links to Google Maps and directions.
 
 It is a plain static site (HTML, CSS, JavaScript and one JSON data file), so it can be hosted for free on GitHub Pages, Netlify or Cloudflare Pages. Nothing is sent to a server: the visitor's location stays in their browser.
