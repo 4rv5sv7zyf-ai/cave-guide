@@ -131,6 +131,103 @@
     return body ? `<h3>${title}</h3><dl>${body}</dl>` : "";
   };
 
+  // ---------- photos (Wikimedia Commons, free licences, loaded in the visitor's browser) ----------
+  const COMMONS = "https://commons.wikimedia.org/w/api.php";
+  const photoCache = new Map();
+  const GENERIC = new Set(["cave", "caves", "cavern", "cenote", "cenotes", "sistema", "system", "spring", "springs", "source", "blue", "hole", "the", "of", "de", "la", "el", "del", "grotta", "grotte", "cueva", "gruta", "lake", "sink", "sinkhole", "pit", "well", "fontaine", "resurgence", "and", "y"]);
+  const BAD = /\b(map|karte|carte|mapa|logo|flag|coat of arms|diagram|locator|location|chart|plan|svg)\b/i;
+  const plain = html => { const d = document.createElement("div"); d.innerHTML = String(html || ""); return (d.textContent || "").replace(/\s+/g, " ").trim(); };
+  const distinctive = name => String(name).toLowerCase().replace(/\(.*?\)/g, " ").split(/[^\p{L}\p{N}]+/u).filter(w => w.length > 2 && !GENERIC.has(w));
+
+  function commons(params) {
+    const q = new URLSearchParams(Object.assign({ action: "query", format: "json", origin: "*", prop: "imageinfo", iiprop: "url|mime|extmetadata", iiurlwidth: "640", iiextmetadatafilter: "Artist|LicenseShortName|ObjectName" }, params));
+    return fetch(COMMONS + "?" + q).then(r => r.ok ? r.json() : {}).then(j => Object.values((j.query && j.query.pages) || {}));
+  }
+  function toPhoto(pg) {
+    const ii = pg.imageinfo && pg.imageinfo[0];
+    if (!ii || !/^image\/(jpeg|png|webp)$/.test(ii.mime) || BAD.test(pg.title)) return null;
+    const m = ii.extmetadata || {};
+    return { title: pg.title, thumb: ii.thumburl || ii.url, page: ii.descriptionurl, artist: plain(m.Artist && m.Artist.value), license: plain(m.LicenseShortName && m.LicenseShortName.value), caption: plain(m.ObjectName && m.ObjectName.value) || pg.title.replace(/^File:/, "").replace(/\.[a-z]+$/i, "") };
+  }
+  // photo named on the cave's Wikidata item (used by Wikipedia in every language)
+  const WD = "https://www.wikidata.org/w/api.php";
+  const CAVEWORD = /cave|cavern|cenote|grot|cueva|gruta|höhle|spring|source|resurgen|sinkhole|karst|mine|quarry|well|pit|abyss|blue hole|lake|polje|swallow/i;
+  async function wikidataPhotos(c, words) {
+    const name = String(c.name).replace(/\(.*?\)/g, "").trim();
+    const q = p => fetch(WD + "?" + new URLSearchParams(Object.assign({ format: "json", origin: "*" }, p))).then(r => r.ok ? r.json() : {});
+    const hits = ((await q({ action: "wbsearchentities", search: name, language: "en", uselang: "en", limit: "7", type: "item" })).search || []);
+    if (!hits.length) return [];
+    const ents = (await q({ action: "wbgetentities", ids: hits.map(h => h.id).join("|"), props: "claims|descriptions|labels", languages: "en" })).entities || {};
+    const files = [];
+    for (const h of hits) {
+      const e = ents[h.id]; if (!e || !e.claims || !e.claims.P18) continue;
+      const desc = (e.descriptions && e.descriptions.en && e.descriptions.en.value) || "";
+      const label = ((e.labels && e.labels.en && e.labels.en.value) || h.label || "").toLowerCase();
+      const pos = e.claims.P625 && e.claims.P625[0].mainsnak.datavalue && e.claims.P625[0].mainsnak.datavalue.value;
+      let ok;
+      if (pos && c.lat != null) ok = km({ lat: pos.latitude, lng: pos.longitude }, c) < 25;
+      else ok = CAVEWORD.test(desc + " " + label) && (words.length === 0 || words.some(w => label.includes(w))) && (!c.country || !desc || desc.toLowerCase().includes(String(c.country).toLowerCase()) || !/ in /.test(desc));
+      if (!ok) continue;
+      for (const cl of e.claims.P18.slice(0, 3)) { const f = cl.mainsnak.datavalue && cl.mainsnak.datavalue.value; if (f) files.push("File:" + f); }
+      if (files.length >= 3) break;
+    }
+    return files.length ? commons({ titles: files.join("|") }) : [];
+  }
+
+  async function findPhotos(c) {
+    if (photoCache.has(c.id)) return photoCache.get(c.id);
+    const name = String(c.name).replace(/\(.*?\)/g, "").trim();
+    const words = distinctive(c.name);
+    const jobs = [];
+    // 1) files that name this cave (and its country, to avoid caves with the same name elsewhere)
+    jobs.push(commons({ generator: "search", gsrnamespace: "6", gsrlimit: "12", gsrsearch: `"${name}" ${c.country || ""} filetype:bitmap` }));
+    // 2) photos taken at the cave's exact map point
+    const exact = c.lat != null && !/town|nearby|approx/i.test(c.precision || "");
+    if (exact) jobs.push(commons({ generator: "geosearch", ggsnamespace: "6", ggslimit: "15", ggsradius: "400", ggscoord: `${c.lat}|${c.lng}` }));
+    const wd = wikidataPhotos(c, words).catch(() => []);
+    const [byName, byPlace = []] = await Promise.all(jobs.map(j => j.catch(() => [])));
+    const byItem = await wd;
+    let found = byName;
+    if (!found.length && words.length >= 1 && name.split(/\s+/).length >= 2) {
+      found = await commons({ generator: "search", gsrnamespace: "6", gsrlimit: "8", gsrsearch: `"${name}" filetype:bitmap` }).catch(() => []);
+    }
+    // near the point, keep files whose name mentions the cave or caving words, to skip unrelated buildings
+    const near = byPlace.filter(pg => { const t = pg.title.toLowerCase(); return words.some(w => t.includes(w)) || /cave|cenote|grot|cueva|gruta|höhle|spring|dive|diving|pool|sink|hole|quelle|source/.test(t); });
+    const seen = new Set(), out = [];
+    for (const pg of [...byItem, ...found.sort((a, b) => (a.index || 0) - (b.index || 0)), ...near]) {
+      if (seen.has(pg.title)) continue; seen.add(pg.title);
+      const ph = toPhoto(pg); if (ph) out.push(ph);
+      if (out.length >= 8) break;
+    }
+    photoCache.set(c.id, out);
+    return out;
+  }
+  async function showPhotos(c) {
+    const box = $("dPhotos"); if (!box) return;
+    const more = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent([c.name, c.country].filter(Boolean).join(" "))}`;
+    const moreLink = `<a class="morephotos" href="${esc(more)}" target="_blank" rel="noopener">More photos on Google Images</a>`;
+    box.innerHTML = `<p class="note">Looking for photos…</p>`;
+    let list = [];
+    try { list = await findPhotos(c); } catch (e) { list = []; }
+    if (box !== $("dPhotos") || box.dataset.id !== String(c.id)) return; // another cave was opened meanwhile
+    const send = `https://github.com/4rv5sv7zyf-ai/cave-guide/issues/new?${new URLSearchParams({ title: "Photo for " + c.name, body: `Cave: ${c.name} (${[c.region, c.country].filter(Boolean).join(", ")})\n\nAttach your photo below (drag it in, or tap to add). Please say who took it and confirm you allow it to be shown on the guide with your name.\n` })}`;
+    const sendLink = `<a class="morephotos" href="${esc(send)}" target="_blank" rel="noopener">Send us your photo</a>`;
+    const fig = p => `<figure><a href="${esc(p.page)}" target="_blank" rel="noopener"><img src="${esc(p.thumb)}" alt="${esc(p.caption)}" loading="lazy"></a><figcaption>${esc(p.artist || "Unknown author")}${p.license ? " · " + esc(p.license) : ""}</figcaption></figure>`;
+    let sat = "";
+    if (c.lat != null) {
+      const d = /town|nearby/i.test(c.precision || "") ? 0.03 : 0.004, dx = d / Math.max(Math.cos(c.lat * Math.PI / 180), 0.2);
+      const img = `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?${new URLSearchParams({ bbox: [c.lng - dx * 1.33, c.lat - d, c.lng + dx * 1.33, c.lat + d].map(v => v.toFixed(5)).join(","), bboxSR: "4326", imageSR: "3857", size: "640,480", format: "jpg", f: "image" })}`;
+      const link = `https://www.google.com/maps/@?api=1&map_action=map&center=${c.lat},${c.lng}&zoom=17&basemap=satellite`;
+      sat = `<figure class="sat"><a href="${esc(link)}" target="_blank" rel="noopener"><img src="${esc(img)}" alt="Satellite view of the ${esc(c.name)} area" loading="lazy"><span class="pin"></span></a><figcaption>Satellite view of the ${/town|nearby/i.test(c.precision || "") ? "area" : "site"} · Esri, Maxar</figcaption></figure>`;
+    }
+    box.innerHTML = list.length
+      ? `<div class="strip">${list.map(fig).join("")}${sat}</div>
+         <p class="note">Free-licence photos from Wikimedia Commons and Wikidata, found automatically; a few may show nearby places. Tap a photo for its source and licence. ${moreLink} · ${sendLink}</p>`
+      : sat
+        ? `<div class="strip">${sat}</div><p class="note">No free-licence cave photo yet, so this shows the site from above. ${moreLink} · ${sendLink}</p>`
+        : `<div class="nophoto"><span>No photo yet</span></div><p class="note">No free-licence photo or map point yet. ${moreLink} · ${sendLink}</p>`;
+  }
+
   function openDetail(c) {
     $("dTitle").textContent = c.name;
     $("dWhere").textContent = [c.region, c.country, c.area].filter(Boolean).join(" · ");
@@ -139,6 +236,7 @@
     const dir = me && c.lat != null ? `https://www.google.com/maps/dir/?api=1&origin=${me.lat},${me.lng}&destination=${c.lat},${c.lng}` : null;
     const srcs = String(c.source || "").split(/\s+/).filter(u => /^https?:\/\//.test(u));
     $("dBody").innerHTML = `
+      <div class="photos" id="dPhotos" data-id="${c.id}"></div>
       <span class="badge" style="background:${colorOf(c.status)}">${esc(c.status || "Status unknown")}</span>
       <div class="facts">
         ${fact("Max depth", typeof c.depth === "number" ? c.depth + " m" : c.depth)}
@@ -157,6 +255,7 @@
       <p class="note">Figures confidence: ${esc(c.confidence || "not rated")}. Always confirm access and conditions locally before you dive.</p>`;
     $("detail").hidden = false;
     $("dClose").focus();
+    showPhotos(c);
     if (map && c.lat != null && c._marker) {
       map.setView([c.lat, c.lng], Math.max(map.getZoom(), 10));
     }
