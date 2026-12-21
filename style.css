@@ -82,6 +82,12 @@ button{cursor:pointer}
 .links a.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .src a{overflow-wrap:anywhere}
 .note{font-size:14px;color:var(--muted)}
+.photos{margin:0 0 12px}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.strip figure{flex:0 0 min(78%,320px);margin:0;scroll-snap-align:start}
+.strip img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:var(--bg)}
+.strip figcaption{font-size:12px;color:var(--muted);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.morephotos{white-space:nowrap}
 
 .foot{background:var(--deep);color:var(--stone);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px 40px;padding:28px clamp(16px,3vw,32px)}
 .foot h2{font-size:26px;margin-bottom:6px}
