@@ -1,0 +1,5 @@
+{
+  "_note": "Map point corrections applied on top of the rows file, keyed by exact site name. Checked against OpenStreetMap.",
+  "Molnar Janos Cave": [47.51813, 19.03593, "Exact point (OpenStreetMap)"],
+  "Kobanya mine (flooded cellar system)": [47.48224, 19.15649, "Nearby town or area (not the entrance)"]
+}

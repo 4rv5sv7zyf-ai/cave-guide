@@ -4,9 +4,12 @@ Usage: python3 -I tools/build_data.py <rows.json> data/caves.json
 
 Rows are lists in the table's column order (v4 = 24 columns). If a later file
 adds latitude, longitude and location precision as extra columns at the end,
-they are picked up automatically.
+they are picked up automatically. Map point corrections in
+tools/location_fixes.json (keyed by site name) are applied on top.
 """
-import json, sys
+import json, os, sys
+
+FIXES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "location_fixes.json")
 
 COLS = ["name", "status", "maps", "country", "region", "area", "type", "rock",
         "shape", "decor", "formed", "bio", "depth", "length", "temp", "vis",
@@ -22,6 +25,7 @@ def num(v):
 
 def main(src, dst):
     rows = json.load(open(src, encoding="utf-8"))
+    fixes = json.load(open(FIXES, encoding="utf-8")) if os.path.exists(FIXES) else {}
     out = []
     for i, r in enumerate(rows):
         c = {k: r[j] for j, k in enumerate(COLS) if j < len(r) and r[j] not in (None, "")}
@@ -31,6 +35,9 @@ def main(src, dst):
             c["lat"], c["lng"] = round(lat, 5), round(lng, 5)
             if len(extra) >= 3 and extra[2]:
                 c["precision"] = str(extra[2])
+        if c.get("name") in fixes:
+            lat, lng, prec = fixes[c["name"]]
+            c["lat"], c["lng"], c["precision"] = round(lat, 5), round(lng, 5), prec
         if "depth" in c:
             d = num(c["depth"])
             c["depth"] = d if d is not None else c["depth"]
