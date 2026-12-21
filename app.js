@@ -16,6 +16,7 @@
     ["Unknown: ask local divers", "#8a9ba0", "No access rules found."],
   ];
   const rough = c => /nearby|town|area/i.test(c.precision || "");
+  const fold = s => String(s ?? "").normalize("NFD").replace(/\p{M}/gu, "").replace(/ł/g, "l").replace(/ø/g, "o").replace(/ß/g, "ss").toLowerCase();
   const colorOf = s => (STATUS.find(x => x[0] === s) || [0, "#8a9ba0"])[1];
 
   let caves = [], fallback = false, me = null, mode = "all", shown = 60, map, cluster, meLayer;
@@ -80,7 +81,7 @@
 
   function filtered() {
     fallback = false;
-    const q = $("q").value.trim().toLowerCase();
+    const q = fold($("q").value.trim());
     const st = $("fStatus").value, ar = $("fArea").value, co = $("fCountry").value;
     let list = caves.filter(c =>
       (!st || c.status === st) && (!ar || c.area === ar) && (!co || c.country === co) &&
@@ -320,7 +321,7 @@
   $("legend").innerHTML = STATUS.map(([s, c, m]) => `<li><i style="background:${c}"></i><span><b>${esc(s)}</b>: ${esc(m)}</span></li>`).join("");
   initMap();
   fetch("data/caves.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
-    caves = data.map(c => (c._text = [c.name, c.country, c.region, c.area, c.type, c.features].join(" ").toLowerCase(), c));
+    caves = data.map(c => (c._text = [c.name, c.country, c.region, c.area, c.type, c.features].join(" ").replace(/[-–]/g, " ") + " " + [c.name, c.region].join(" "), c._text = fold(c._text), c));
     const uniq = k => [...new Set(caves.map(c => c[k]).filter(Boolean))].sort((a, b) => a.localeCompare(b));
     fillSelect($("fStatus"), STATUS.map(s => s[0]).filter(s => caves.some(c => c.status === s)));
     fillSelect($("fArea"), uniq("area"));
