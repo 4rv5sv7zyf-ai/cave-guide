@@ -1,4 +1,4 @@
-# World cave diving guide
+# Cave Diver Guide
 
 A free, public website for cave divers:
 
