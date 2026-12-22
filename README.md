@@ -10,6 +10,8 @@ A free, public website for cave divers:
 
 It is a plain static site (HTML, CSS, JavaScript and one JSON data file), so it can be hosted for free on GitHub Pages, Netlify or Cloudflare Pages. Nothing is sent to a server: the visitor's location stays in their browser.
 
+Live at **https://cavediverguide.com/** (GitHub Pages, custom domain set by the `CNAME` file; DNS at Cloudflare).
+
 ## Files
 
 - `index.html`, `style.css`, `app.js`: the website.
