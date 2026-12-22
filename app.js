@@ -229,6 +229,28 @@
         : `<div class="nophoto"><span>No photo yet</span></div><p class="note">No free-licence photo or map point yet. ${moreLink} · ${sendLink}</p>`;
   }
 
+  // ---------- cave survey map ----------
+  function caveMap(c) {
+    const send = `https://github.com/4rv5sv7zyf-ai/cave-guide/issues/new?${new URLSearchParams({ title: "Cave map for " + c.name, body: `Cave: ${c.name} (${[c.region, c.country].filter(Boolean).join(", ")})\n\nLink to the published survey map, or attach it below. Please say who drew it and whether it may be shown on the guide.\n` })}`;
+    const sendLink = `<a href="${esc(send)}" target="_blank" rel="noopener">Send us a map</a>`;
+    if (!c.mapUrl || !/^https?:\/\//.test(c.mapUrl)) return `<h3>Cave map</h3><p class="note">No map found yet. Know of a published survey map? ${sendLink}</p>`;
+    const file = /^yes/i.test(c.mapShow || "") && (c.mapUrl.match(/\/File:([^?#]+)$/) || [])[1];
+    const credit = [c.mapBy && !/^not stated/i.test(c.mapBy) ? "By " + c.mapBy : null, c.mapLicence && !/^not stated/i.test(c.mapLicence) ? c.mapLicence : null].filter(Boolean).join(" · ");
+    let html = `<h3>Cave map</h3>`;
+    if (file) {
+      const page = "https://commons.wikimedia.org/wiki/File:" + file;
+      const img = "https://commons.wikimedia.org/wiki/Special:FilePath/" + file + "?width=900";
+      html += `<figure class="cmap"><a href="${esc(page)}" target="_blank" rel="noopener"><img src="${esc(img)}" alt="Survey map of ${esc(c.name)}" loading="lazy"></a><figcaption>${esc(credit || "Wikimedia Commons")}</figcaption></figure>
+        <div class="links"><a class="alt" href="${esc(page)}" target="_blank" rel="noopener">Open the full map</a></div>`;
+    } else {
+      html += `<div class="links"><a class="alt" href="${esc(c.mapUrl)}" target="_blank" rel="noopener">Open the published cave map</a></div>`;
+      if (credit) html += `<p class="note">${esc(credit)}</p>`;
+    }
+    const checked = /checked/i.test(c.mapCheck || "");
+    html += `<p class="note"><span class="mapcheck${checked ? " ok" : ""}">${esc(c.mapCheck || "Not checked")}</span> ${checked ? "" : "This link has not been opened by us yet, so it may not lead straight to the map. "}${file ? "" : "The map belongs to its makers, so we link to it instead of copying it. "}${c.mapNote ? esc(c.mapNote) : ""}</p>`;
+    return html;
+  }
+
   function openDetail(c) {
     $("dTitle").textContent = c.name;
     $("dWhere").textContent = [c.region, c.country, c.area].filter(Boolean).join(" · ");
@@ -249,6 +271,7 @@
         ${dir ? `<a class="alt" href="${esc(dir)}" target="_blank" rel="noopener">Directions from me</a>` : ""}
       </div>
       ${c.lat == null ? `<p class="note">No exact map point yet. The Google Maps link searches by name and area.</p>` : c.precision ? `<p class="note">Map point: ${esc(c.precision)}.</p>` : ""}
+      ${caveMap(c)}
       ${section("Planning the dive", [["Certification needed", c.cert], ["Access and operators", c.access], ["Best season", c.season], ["Risks and accident history", c.risks]])}
       ${section("The cave", [["Type", c.type], ["Length", c.length], ["Visibility", c.vis], ["Notable features", c.features], ["Passage shape", c.shape], ["Crystal decoration (speleothems)", c.decor]])}
       ${section("Geology and life", [["Rock type", c.rock], ["How it formed", c.formed], ["Biodiversity", c.bio]])}
