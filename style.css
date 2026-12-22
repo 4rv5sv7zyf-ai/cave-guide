@@ -117,3 +117,22 @@ button{cursor:pointer}
   .locate{left:8px;right:8px;bottom:12px;max-width:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* site navigation and text pages */
+.logo{vertical-align:-6px;margin-right:10px;border-radius:8px}
+.nav{display:flex;gap:4px 18px;flex-wrap:wrap}
+.nav a{color:var(--stone);text-decoration:none;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{color:var(--accent)}
+.home{display:inline-flex;align-items:center;gap:10px;color:var(--stone);text-decoration:none;font-family:"Barlow Condensed",system-ui,sans-serif;font-size:26px}
+.home img{border-radius:8px}
+body.page{height:auto}
+.doc{max-width:760px;margin:0 auto;padding:28px clamp(16px,4vw,32px) 48px}
+.doc h1{font-size:clamp(36px,6vw,52px)}
+.doc h2{font-size:28px;margin:28px 0 6px}
+.doc .lead{font-size:20px;color:var(--muted);margin:8px 0 0}
+.doc li{margin:6px 0}
+.doc section{scroll-margin-top:16px}
+.doc .warn{background:light-dark(#fff4e0,#2a1f0a);border-left:5px solid var(--accent);border-radius:10px;padding:2px 18px 10px;margin-top:28px}
+.doc .warn h2{margin-top:14px}
+.foot.slim{display:block;padding:18px clamp(16px,3vw,32px)}
+.foot .small a{color:var(--stone)}
