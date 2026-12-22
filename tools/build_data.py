@@ -4,7 +4,8 @@ Usage: python3 -I tools/build_data.py <rows.json> data/caves.json
 
 Rows are lists in the table's column order (v4 = 24 columns). If a later file
 adds latitude, longitude and location precision as extra columns at the end,
-they are picked up automatically. Map point corrections in
+they are picked up automatically, and so are the six cave survey map
+columns that follow them (v10+). Map point corrections in
 tools/location_fixes.json (keyed by site name) are applied on top.
 """
 import json, os, sys
@@ -35,6 +36,13 @@ def main(src, dst):
             c["lat"], c["lng"] = round(lat, 5), round(lng, 5)
             if len(extra) >= 3 and extra[2]:
                 c["precision"] = str(extra[2])
+        # cave survey map columns (v10+): link, maker, licence, may-show-image, check, note
+        m = extra[3:9] if len(extra) >= 9 else []
+        # links found by search only (never opened) are held back until checked
+        if m and m[0] and not str(m[4]).lower().startswith("found by search"):
+            for k, v in zip(["mapUrl", "mapBy", "mapLicence", "mapShow", "mapCheck", "mapNote"], m):
+                if v not in (None, ""):
+                    c[k] = str(v)
         if c.get("name") in fixes:
             lat, lng, prec = fixes[c["name"]]
             c["lat"], c["lng"], c["precision"] = round(lat, 5), round(lng, 5), prec

@@ -136,3 +136,8 @@ body.page{height:auto}
 .doc .warn h2{margin-top:14px}
 .foot.slim{display:block;padding:18px clamp(16px,3vw,32px)}
 .foot .small a{color:var(--stone)}
+.cmap{margin:8px 0 0}
+.cmap img{display:block;width:100%;max-height:480px;object-fit:contain;background:#fff;border-radius:10px;border:1px solid var(--line)}
+.cmap figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.mapcheck{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:700;background:light-dark(#fff1cc,#3a2c08);color:light-dark(#6a4a00,#ffd77a)}
+.mapcheck.ok{background:light-dark(#d9f3e2,#0f3a22);color:light-dark(#145c32,#9be3b5)}
