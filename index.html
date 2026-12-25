@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cave Diver Guide · map of cave and mine dive sites</title>
-<meta name="description" content="A free world guide for certified cave divers: a map of underwater caves and flooded mines, the sites nearest to you, and dive status, depth, access, certification and risks for each site.">
+<title>Cave Diver Guide · underwater caves and flooded mines by region</title>
+<meta name="description" content="A free world guide for certified cave divers: underwater caves and flooded mines by region, a world map, the sites nearest to you, and dive status, depth, access, certification and risks for each site.">
 <meta name="theme-color" content="#0a2a33">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -26,77 +26,20 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top">
-  <div class="brand">
-    <h1><img src="img/icon.svg" alt="" width="36" height="36" class="logo">Cave Diver Guide</h1>
-    <p id="tagline">Loading caves…</p>
-  </div>
-  <form class="search" id="searchForm" role="search">
-    <label for="q" class="sr">Search caves</label>
-    <input id="q" type="search" placeholder="Search a cave, country or region" autocomplete="off">
-  </form>
-  <nav class="nav" aria-label="Site"><a href="about.html">About</a><a href="about.html#safety">Safety</a><a href="about.html#contact">Contact</a></nav>
-</header>
+<header class="head"><div class="wrap">
+  <a class="brand" href="#"><img src="img/icon.svg" alt="" width="44" height="44">Cave Diver Guide</a>
+  <nav aria-label="Site"><a href="#">Regions</a><a href="#map">Map</a><a href="#caves">All caves</a><a href="#near">Near me</a><a href="about.html">About</a></nav>
+</div></header>
 
-<main class="app">
-  <section class="mapwrap" aria-label="Map of diving caves">
-    <div id="map"></div>
-    <div class="locate" id="locateBox">
-      <p><b>See the caves near you.</b> Share your location to show it on the map and list the closest caves. Your location stays in your browser.</p>
-      <div class="row">
-        <button id="locateBtn" class="primary" type="button">Show caves near me</button>
-        <button id="locateNo" class="ghost" type="button">Not now</button>
-      </div>
-      <p class="msg" id="locateMsg" role="status"></p>
-    </div>
-    <div class="nomap" id="noMapNote" hidden></div>
-  </section>
-
-  <aside class="panel" aria-label="Cave list">
-    <div class="tabs" role="tablist">
-      <button role="tab" id="tabNear" aria-selected="false" type="button">Near me</button>
-      <button role="tab" id="tabAll" aria-selected="true" type="button">All caves</button>
-    </div>
-
-    <div class="filters">
-      <label>Dive status
-        <select id="fStatus"><option value="">All statuses</option></select>
-      </label>
-      <label>World region
-        <select id="fArea"><option value="">All regions</option></select>
-      </label>
-      <label>Country
-        <select id="fCountry"><option value="">All countries</option></select>
-      </label>
-      <label id="radiusWrap" hidden>Distance
-        <select id="fRadius">
-          <option value="50">Within 50 km</option>
-          <option value="100">Within 100 km</option>
-          <option value="250" selected>Within 250 km</option>
-          <option value="500">Within 500 km</option>
-          <option value="1000">Within 1,000 km</option>
-          <option value="0">Nearest 50, any distance</option>
-        </select>
-      </label>
-    </div>
-
-    <p class="count" id="count" role="status"></p>
-    <ol class="list" id="list"></ol>
-  </aside>
+<main id="view">
+  <section class="hero"><img class="bg" src="img/photos/big-room.jpg" alt="Four cave divers with lights in a large flooded chamber" style="object-position:60% 60%">
+    <div class="wrap"><h1>Find your next cave dive</h1><p>A free world guide to underwater caves and flooded mines, for certified cave divers. Loading the caves…</p></div></section>
 </main>
+<noscript><p class="loading">This guide needs JavaScript to show the caves and the map. Please turn it on and reload.</p></noscript>
 
-<div class="detail" id="detail" hidden role="dialog" aria-modal="false" aria-labelledby="dTitle">
-  <div class="dhead">
-    <div>
-      <h2 id="dTitle"></h2>
-      <p id="dWhere"></p>
-    </div>
-    <button class="close" id="dClose" type="button" aria-label="Close">×</button>
-  </div>
-  <div class="dbody" id="dBody"></div>
-</div>
+<section class="safe" id="safety"><div class="wrap"><h2>Cave diving can kill. Train first, then travel.</h2><p>This guide is for certified cave divers. Access rules and figures change, so always confirm with a local operator or the land owner before you go. <a href="about.html#safety">Read the safety notice</a></p></div></section>
 
-<footer class="foot">
+<footer class="foot"><div class="wrap">
   <section>
     <h2>Read this before you dive</h2>
     <ul>
@@ -110,9 +53,10 @@
     <h2>What the dive status means</h2>
     <ul class="legend" id="legend"></ul>
   </section>
+  <details><summary>Photo credits</summary><ul id="credits"></ul><p>Photos from Wikimedia Commons, cropped to fit. Photos on cave pages show their own credit.</p></details>
   <p class="small"><a href="about.html">About</a> · <a href="about.html#safety">Safety notice</a> · <a href="about.html#privacy">Privacy</a> · <a href="about.html#credits">Credits</a> · <a href="about.html#contact">Contact and corrections</a></p>
   <p class="small">Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Satellite imagery © Esri. Cave locations from OpenStreetMap contributors (Nominatim). Cave information collected for this guide; see each cave's sources.</p>
-</footer>
+</div></footer>
 
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/leaflet/leaflet.markercluster.js"></script>
