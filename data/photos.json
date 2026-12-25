@@ -1,0 +1,214 @@
+{
+ "hero": [
+  {
+   "f": "big-room",
+   "cave": "Deep Blue Cave, Bermuda",
+   "alt": "Four cave divers with lights in a large flooded chamber",
+   "by": "Jill Heinerth, Bermuda 2011, NOAA-OER",
+   "lic": "public domain",
+   "ids": [],
+   "page": "https://commons.wikimedia.org/wiki/File:Big-room-hires.jpg",
+   "pos": "60% 60%"
+  }
+ ],
+ "mexico": [
+  {
+   "f": "dos-ojos-1",
+   "cave": "Dos Ojos, Mexico",
+   "alt": "Cave diver beside a flooded passage",
+   "by": "Serge Melki",
+   "lic": "CC BY 2.0",
+   "ids": [
+    22,
+    153
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Dos_Ojos_Cenote_%284316629756%29.jpg"
+  },
+  {
+   "f": "dos-ojos-2",
+   "cave": "Dos Ojos, Mexico",
+   "alt": "White flowstone column under water",
+   "by": "Serge Melki",
+   "lic": "CC BY 2.0",
+   "ids": [],
+   "page": "https://commons.wikimedia.org/wiki/File:Dos_Ojos_Cenotes_%28339311223%29.jpg"
+  },
+  {
+   "f": "dos-ojos-3",
+   "cave": "Dos Ojos, Mexico",
+   "alt": "Diving in the Dos Ojos cenote",
+   "by": "Serge Melki",
+   "lic": "CC BY 2.0",
+   "ids": [],
+   "page": "https://commons.wikimedia.org/wiki/File:Dos_Ojos_Cenote_%284313199821%29.jpg"
+  }
+ ],
+ "florida": [
+  {
+   "f": "devils-ear",
+   "cave": "Devil's Ear Spring, Florida",
+   "alt": "Blue spring water below a wooded river bank at Devil's Ear Spring",
+   "by": "H. Means, State of Florida",
+   "lic": "public domain",
+   "ids": [
+    206
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:FlDevilsEarSpring.jpg",
+   "pos": "50% 85%"
+  },
+  {
+   "f": "peacock",
+   "cave": "Peacock Springs, Florida",
+   "alt": "Clear water and limestone at a spring in Peacock Springs State Park",
+   "by": "Ebyabe",
+   "lic": "CC BY-SA 2.5",
+   "ids": [
+    265
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Peacock_Springs_SP_spring_I01.jpg"
+  },
+  {
+   "f": "sidemount",
+   "cave": "Sidemount cave diver (place not stated)",
+   "alt": "Sidemount cave diver with two tanks between rock walls",
+   "by": "Pete Nawrocky",
+   "lic": "CC BY-SA 3.0",
+   "ids": [],
+   "page": "https://commons.wikimedia.org/wiki/File:Left_side_view_of_sidemount_diver_in_cave_DSC_0082_Photo_by_Pete_Nawrocky.JPG"
+  }
+ ],
+ "caribbean": [
+  {
+   "f": "big-room",
+   "cave": "Deep Blue Cave, Bermuda",
+   "alt": "Four cave divers with lights in a large flooded chamber",
+   "by": "Jill Heinerth, Bermuda 2011, NOAA-OER",
+   "lic": "public domain",
+   "ids": [
+    379,
+    383
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Big-room-hires.jpg",
+   "pos": "60% 60%"
+  },
+  {
+   "f": "eerie",
+   "cave": "Cave dive in Bermuda",
+   "alt": "Cave diver swimming towards the camera with light behind",
+   "by": "Jill Heinerth, Bermuda 2011, NOAA-OER",
+   "lic": "public domain",
+   "ids": [],
+   "page": "https://commons.wikimedia.org/wiki/File:Eerie-hires.jpg"
+  },
+  {
+   "f": "brian-paul",
+   "cave": "Cave dive in Bermuda",
+   "alt": "Two divers on a sandy cave floor",
+   "by": "Jill Heinerth, Bermuda 2011, NOAA-OER",
+   "lic": "public domain",
+   "ids": [],
+   "page": "https://commons.wikimedia.org/wiki/File:Brian-paul-hires.jpg"
+  },
+  {
+   "f": "misteriosa",
+   "cave": "Lagoa Misteriosa, Brazil",
+   "alt": "Blue water of Lagoa Misteriosa seen from the entry steps",
+   "by": "Rafael de Sant'Anna Cordeiro",
+   "lic": "CC BY-SA 4.0",
+   "ids": [
+    395
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Descobrindo_a_Lagoa_Misteriosa.jpg"
+  }
+ ],
+ "westeurope": [
+  {
+   "f": "durzon",
+   "cave": "Source du Durzon, France",
+   "alt": "Divers lighting a dark flooded gallery with boulders",
+   "by": "Alexandre Hache",
+   "lic": "CC BY-SA 3.0",
+   "ids": [
+    541
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Plongee_souterraine.jpg",
+   "pos": "50% 40%"
+  }
+ ],
+ "easteurope": [
+  {
+   "f": "suhadolca",
+   "cave": "Suhadolca Cave, Slovenia",
+   "alt": "Cave divers in Suhadolca Cave",
+   "by": "Borut Furlan",
+   "lic": "CC BY-SA 4.0",
+   "ids": [],
+   "page": "https://commons.wikimedia.org/wiki/File:Divers_in_Suhadolca_2021.jpg"
+  },
+  {
+   "f": "orda",
+   "cave": "Orda Cave, Russia",
+   "alt": "Divers in the clear water of Orda Cave",
+   "by": "Nikolay Maximovich",
+   "lic": "CC BY 3.0",
+   "ids": [
+    769
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:In_Ordinskaya_cave.jpg"
+  }
+ ],
+ "northamerica": [
+  {
+   "f": "devils-hole",
+   "cave": "Devils Hole, Nevada",
+   "alt": "Devils Hole",
+   "by": "Stan Shebs",
+   "lic": "CC BY-SA 3.0",
+   "ids": [
+    316
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Devils_Hole_7.jpg",
+   "pos": "0% 50%"
+  }
+ ],
+ "africa": [
+  {
+   "f": "chinhoyi",
+   "cave": "Chinhoyi Caves, Zimbabwe",
+   "alt": "Deep blue Sleeping Pool below rock walls",
+   "by": "Suesen",
+   "lic": "CC BY-SA 3.0",
+   "ids": [
+    839
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Sleeping_Pool%2C_Chinhoyi_Caves%2C_Zimbabwe.JPG",
+   "pos": "50% 80%"
+  }
+ ],
+ "asia": [
+  {
+   "f": "hinatuan",
+   "cave": "Hinatuan Enchanted River, Philippines",
+   "alt": "Boat on the clear Hinatuan river, whose spring leads to a cave",
+   "by": "Froirivera",
+   "lic": "CC BY-SA 4.0",
+   "ids": [
+    870
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Hinatuan_River.jpg"
+  }
+ ],
+ "australia": [
+  {
+   "f": "piccaninnie",
+   "cave": "Piccaninnie Ponds, Australia",
+   "alt": "Two divers above green plants in Piccaninnie Ponds",
+   "by": "Mark Whatmough",
+   "lic": "CC BY 2.0",
+   "ids": [
+    944
+   ],
+   "page": "https://commons.wikimedia.org/wiki/File:Cave_diving_at_Piccaninnie_Ponds.jpg"
+  }
+ ]
+}
