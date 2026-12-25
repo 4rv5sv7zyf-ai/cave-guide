@@ -21,6 +21,10 @@ Live at **https://cavediverguide.com/** (GitHub Pages, custom domain set by the 
 - `tools/build_data.py`: rebuilds `data/caves.json` from the project's cave rows file.
 - `vendor/leaflet/`: the map library (Leaflet 1.9.4 and Leaflet.markercluster 1.5.3, BSD-2 and MIT licences).
 
+## Changing the design
+
+After any change to `style.css` or `app.js`, run `python3 -I tools/stamp.py` and commit the pages it changes. It gives both files a new address, so visitors never get a new page with old files.
+
 ## Updating the caves
 
 1. Export the cave rows as JSON (one list per cave, in the table's column order; optional latitude, longitude and location precision as extra columns at the end).

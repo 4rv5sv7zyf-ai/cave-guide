@@ -421,7 +421,7 @@
   $("legend").innerHTML = STATUS.map(([s, c, m]) => `<li><i style="background:${c}"></i><span><b>${esc(s)}</b>: ${esc(m)}</span></li>`).join("");
   if (location.hash.length > 1) view.innerHTML = '<p class="loading">Loading caves…</p>';
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-  const load = f => fetch(f).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  const load = f => fetch(f, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
   Promise.all([load("data/caves.json"), load("data/photos.json")]).then(([data, ph]) => {
     photos = ph;
     caves = data.map(c => (c._text = fold([c.name, c.country, c.region, c.area, c.type, c.features].join(" ").replace(/[-–]/g, " ") + " " + [c.name, c.region].join(" ")), c));
