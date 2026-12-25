@@ -275,7 +275,7 @@
         <p>${num(caves.length)} underwater caves and flooded mines in ${uniq(caves, "country").length} countries, for certified cave divers.</p>
         <form class="find" role="search"><input type="search" aria-label="Search caves" placeholder="Cave or country" autocomplete="off"><button class="btn">Search</button></form>
         <p><a class="btn alt" href="#near" data-locate>Caves near me</a></p></div></section>
-      <section class="wrap sec"><h2>Choose a region</h2><div class="squares">${REGIONS.map(r => `<a class="sq" href="#${r.id}">${img(photos[r.id][0], "", false)}<div><b>${r.name}</b><span>${inRegion(r).length} caves</span></div></a>`).join("")}<a class="sq world" href="#map"><div><b>World map</b><span>See every cave on one map</span></div></a></div></section>
+      <section class="wrap sec"><h2>Choose a region</h2><div class="squares">${REGIONS.map(r => `<a class="sq" href="#${r.id}">${img(photos[r.id][0], "", false)}<div><b>${r.name}</b><span>${inRegion(r).length} caves</span></div></a>`).join("")}<a class="sq world" href="#caves"><div><b>All caves</b><span>See the full list of ${num(caves.length)} caves</span></div></a></div></section>
       <section class="band"><div class="wrap sec maplink"><a href="#map" aria-label="Open the world map"><div id="preview" class="map"></div></a><div><h2>Or start from the map</h2><p class="sub">${num(caves.filter(c => c.lat != null).length)} caves have a map point so far.</p><p><a class="btn" href="#map">Open the world map</a></p></div></div></section>
       <section class="wrap sec"><h2>The deepest caves we have checked</h2><ol class="cards">${deepest.map(c => card(c)).join("")}</ol></section>`;
     previewMap($("preview"));
